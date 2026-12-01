@@ -50,7 +50,10 @@
     const promise = Promise.all(Array.from({ length: data.frames }, (_, index) => new Promise((resolve, reject) => {
       const image = new Image();
       image.decoding = "async";
-      image.onload = () => resolve(image.src);
+      image.onload = async () => {
+        try { await image.decode(); } catch { /* Safari may reject decode after a successful load. */ }
+        resolve(image);
+      };
       image.onerror = () => reject(new Error(`Не загружен кадр ${id} ${index + 1}`));
       image.src = framePath(data, index);
     })));
@@ -68,16 +71,17 @@
     playback.set(id, state);
     node.classList.add("is-loading");
     try {
-      const sources = await loadFrames(id);
+      const frames = await loadFrames(id);
       node.classList.remove("is-loading");
-      frame.src = sources[0];
+      frame.src = frames[0].currentSrc || frames[0].src;
+      try { await frame.decode(); } catch { /* Loaded fallback remains available in Safari. */ }
       node.classList.add("is-playing");
       data.times.slice(1).forEach((time, index) => {
-        state.timers.push(setTimeout(() => { frame.src = sources[index + 1]; }, time * 1000));
+        state.timers.push(setTimeout(() => { frame.src = frames[index + 1].currentSrc || frames[index + 1].src; }, time * 1000));
       });
       state.timers.push(setTimeout(() => {
         node.classList.remove("is-playing");
-        frame.removeAttribute("src");
+        frame.src = frames[0].currentSrc || frames[0].src;
         state.playing = false;
       }, data.duration * 1000));
     } catch (error) {
