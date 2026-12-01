@@ -405,12 +405,12 @@ window.RESTING_SNOW_CONFIG = {
       "id": "bison-branch-3-copy-ex1s-copy-o1dc-copy-p6af-copy-pld2-copy-s2ko-copy-udt4-copy-wuqn-copy-wztw-copy-x59b-copy-yf0c-copy-ysrg-copy-5ifu",
       "surface": "bison",
       "asset": "snow-mound-08",
-      "x": -54.65,
-      "y": 54.55,
+      "x": -50.9,
+      "y": 52.9,
       "width": 38,
-      "height": 12.7,
+      "height": 10.7,
       "rotation": 0,
-      "opacity": 100,
+      "opacity": 0.88,
       "layer": 0
     },
     {
