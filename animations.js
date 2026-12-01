@@ -43,7 +43,7 @@
     if (document.visibilityState === "visible") restartMobileGarland();
   });
 
-  const framePath = (data, index) => `${data.directory}/frame-${String(index + 1).padStart(3, "0")}.png`;
+  const framePath = (data, index) => `${data.directory}/frame-${String(index + 1).padStart(3, "0")}.webp`;
   function loadFrames(id) {
     if (frameCache.has(id)) return frameCache.get(id);
     const data = animationConfig[id];
