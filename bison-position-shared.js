@@ -1,6 +1,6 @@
 /**
  * Converted from bison-position.json into the intrinsic coordinate system of
- * references/шарик для зубра.PNG (3508 × 2480).
+ * references/шарик для зубра.webp (3508 × 2480).
  */
 window.BISON_POSITION_CONFIG = {
   version: 2,
@@ -9,7 +9,7 @@ window.BISON_POSITION_CONFIG = {
     height: 2480,
     unit: "percent",
     relativeTo: ".bison-composition",
-    source: "references/шарик для зубра.PNG"
+    source: "references/шарик для зубра.webp"
   },
   ornament: {
     x: 8.033889543835238,

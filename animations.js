@@ -23,10 +23,15 @@
   };
   window.applyGarlandPositionConfig();
 
+  const initialGarland = document.querySelector(".garland-motion");
+  if (initialGarland && !mobileInteraction.matches && !initialGarland.getAttribute("src")) {
+    initialGarland.src = initialGarland.dataset.src;
+  }
+
   function restartMobileGarland() {
     if (!mobileInteraction.matches || reducedMotion.matches) return;
     const image = document.querySelector(".garland-motion");
-    const source = image?.getAttribute("src");
+    const source = image?.dataset.src || image?.getAttribute("src");
     if (!image || !source) return;
     const replacement = image.cloneNode(false);
     replacement.removeAttribute("src");
