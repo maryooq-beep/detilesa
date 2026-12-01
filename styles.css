@@ -41,3 +41,39 @@
 @media(max-width:320px){.wordmark img{max-width:184px;max-height:61px}.footer-brand img{max-width:209px;max-height:69px}}
 @media(max-width:767px){.bison-inner{min-height:553px}.bison-art{height:320px;margin-bottom:-57px}.bison-composition{transform:translateY(-57px)}}
 @media(max-width:440px){.bison-inner{min-height:clamp(509px,calc(253px + 80vw),605px)}.bison-art{height:clamp(276px,calc(20px + 80vw),372px)}.bison-composition{transform:translate(4%,calc(50% - 57px)) scale(1.25);transform-origin:top left}}
+
+/* Approved content additions: keep the existing composition and interactions local. */
+.spending-list article>.spending-check-icon{display:block;width:37px;height:37px;min-width:37px;max-width:37px;flex:0 0 37px;padding:0;line-height:0;transform:none;transition:none}
+.spending-check{display:block;width:37px;height:37px;min-width:37px;max-width:37px;overflow:visible;transform:scale(1);transform-origin:center;transition:transform .3s cubic-bezier(.2,.7,.25,1)}
+.spending-check__glow{stroke-dasharray:1 35;stroke-dashoffset:36;filter:drop-shadow(0 0 2px rgba(239,213,126,.72))}
+@media(hover:hover) and (pointer:fine){
+  .spending-list article:hover>.spending-check-icon{transform:none}
+  .spending-list article:hover>.spending-check-icon .spending-check{transform:scale(1.08)}
+  .spending-list article:hover>.spending-check-icon .spending-check__glow{animation:check-firefly .9s ease-in-out 1 both}
+}
+@keyframes check-firefly{0%{stroke-dashoffset:36;opacity:0}18%{opacity:.3}72%{opacity:.95}100%{stroke-dashoffset:0;opacity:0}}
+
+.bison-inner{min-height:430px}
+.bison-copy .bison-copy__detail{max-width:440px;margin-top:-6px;font-size:15px;line-height:1.35}
+
+.site-footer{height:auto;min-height:118px;grid-template-columns:auto 1px minmax(220px,310px) 1fr}
+.footer-social{min-width:0}
+.social-icon{transition:opacity .2s ease}
+.social-icon:hover{opacity:.72}
+.video-credit{max-width:310px;margin:7px 0 0;font-size:12px;line-height:1.25;font-style:italic;overflow-wrap:anywhere}
+
+@media(max-width:767px){.bison-inner{min-height:760px}.bison-art{margin-bottom:0}}
+@media(max-width:620px){
+  .site-footer{min-height:172px;grid-template-columns:auto 1px minmax(0,1fr)}
+  .site-footer nav{grid-column:1/-1}
+  .video-credit{max-width:290px}
+}
+@media(max-width:430px){
+  .site-footer{grid-template-columns:1fr;gap:12px;padding-top:14px}
+  .footer-divider{display:none}
+  .site-footer nav{grid-column:1;padding-top:3px}
+}
+@media(prefers-reduced-motion:reduce){
+  .spending-check,.social-icon{transition:none}
+  .spending-check__glow{display:none}
+}
