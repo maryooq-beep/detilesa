@@ -36,6 +36,8 @@
     image.src = asset.file;
     image.alt = "";
     image.draggable = false;
+    image.decoding = "async";
+    if (item.surface !== "tree") image.loading = "lazy";
     node.append(image);
     return node;
   }
